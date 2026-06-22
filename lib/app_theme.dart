@@ -24,6 +24,8 @@ class AppColors {
     Color(0xFF10B981),
     Color(0xFFF59E0B),
     Color(0xFF6366F1),
+    Color(0xFF0D9488),
+    Color(0xFFEA580C),
   ];
 }
 
