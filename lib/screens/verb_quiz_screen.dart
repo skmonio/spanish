@@ -157,7 +157,7 @@ class _VerbQuizScreenState extends State<VerbQuizScreen> {
       _score += 10;
       HapticFeedback.heavyImpact();
       setState(() => _state = _QuizState.correct);
-    } else if (_attemptsThisCard >= 3) {
+    } else if (_attemptsThisCard >= 2) {
       _cardWasCorrect = false;
       _streak = 0;
       HapticFeedback.vibrate();
@@ -381,7 +381,7 @@ class _VerbQuizScreenState extends State<VerbQuizScreen> {
             const Text('❌', style: TextStyle(fontSize: 32)).animate().scale(begin: const Offset(0, 0), curve: Curves.elasticOut),
           if (_state == _QuizState.tryAgain)
             Text(
-              'Poging $_attemptsThisCard / 3',
+              'Poging $_attemptsThisCard / 2',
               style: GoogleFonts.nunito(
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
@@ -570,7 +570,7 @@ class _VerbQuizScreenState extends State<VerbQuizScreen> {
         ).animate().fadeIn(duration: 250.ms).slideY(begin: 0.2, end: 0);
 
       case _QuizState.tryAgain:
-        final remaining = 3 - _attemptsThisCard;
+        final remaining = 2 - _attemptsThisCard;
         return Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
@@ -585,7 +585,7 @@ class _VerbQuizScreenState extends State<VerbQuizScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  remaining == 1 ? 'Bijna! Dit is je laatste poging' : 'Onjuist — probeer het opnieuw',
+                  remaining == 0 ? 'Bijna! Dit is je laatste poging' : 'Onjuist — nog één kans!',
                   style: GoogleFonts.nunito(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
